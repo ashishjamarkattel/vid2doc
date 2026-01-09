@@ -191,7 +191,7 @@ const App = () => {
         currentPage={currentPage}
         onLogout={handleLogout}
         isLoggedIn={isLoggedIn}
-        onSignupClick={() => setIsModalOn(true)}
+        onSignupClick={() => setIsLoginModalOpen(true)}
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
         onLogoClick={handleLogoClick}

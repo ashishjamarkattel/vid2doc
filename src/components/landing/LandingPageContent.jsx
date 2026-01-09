@@ -6,6 +6,7 @@ import FeaturesSection from './FeaturesSection';
 import PricingSection from './PricingSection';
 import CTABanner from './CTABanner';
 import Footer from './Footer';
+import Faq from './Faq';
 
 const LandingPageContent = ({ 
   currentPage, 
@@ -32,6 +33,7 @@ const LandingPageContent = ({
       <CaptureCallout onSignupClick={onSignupClick} />
       <FeaturesSection />
       <PricingSection onSignupClick={onSignupClick} />
+      <Faq />
       <CTABanner onSignupClick={onSignupClick} />
     </main>
     <Footer />

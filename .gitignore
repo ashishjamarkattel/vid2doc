@@ -27,4 +27,4 @@ backend/env
 backend/.env
 backend/__pycache__
 
-.env
+.env --- IGNORE ---
