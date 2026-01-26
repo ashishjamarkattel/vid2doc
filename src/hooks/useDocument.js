@@ -1,6 +1,7 @@
 // hooks/useDocument.js or similar
 import { useEffect, useState } from "react";
 import { getAccessToken } from "../utils/getUserAcessToken";
+import { API_BASE_URL } from '../lib/api';
 
 export const useDocument = (documentId) => {  // ← must start with "use"
   const [document, setDocument] = useState(null);
@@ -28,7 +29,7 @@ export const useDocument = (documentId) => {  // ← must start with "use"
           throw new Error("No access token found");
         }
 
-        const res = await fetch(`http://localhost:8000/documents/${documentId}`, {
+        const res = await fetch(`${API_BASE_URL}/documents/${documentId}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

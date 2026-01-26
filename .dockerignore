@@ -1,0 +1,18 @@
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+backend.Dockerfile
+frontend.Dockerfile
+
+# Git
+.git
+.gitignore
+
+# Node
+node_modules
+
+# Python
+__pycache__
+*.pyc
+.venv

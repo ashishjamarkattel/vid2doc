@@ -1,6 +1,7 @@
 // src/hooks/useDocuments.js
 import { useState, useCallback, useEffect } from "react";
 import { getAccessToken } from "../utils/getUserAcessToken";
+import { API_BASE_URL } from '../lib/api';
 
 export const useDocuments = () => {
   const [documents, setDocuments] = useState([]);
@@ -20,7 +21,7 @@ export const useDocuments = () => {
       setLoading(true);
       setError(null);
 
-      const res = await fetch("http://localhost:8000/documents", {
+      const res = await fetch(`${API_BASE_URL}/documents`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

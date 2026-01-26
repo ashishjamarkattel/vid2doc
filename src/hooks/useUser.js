@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {getAccessToken} from "../utils/getUserAcessToken";
-
+import { API_BASE_URL } from '../lib/api';
 
 export default function useUser() {
   const [user, setUser] = useState(null);
@@ -13,8 +13,8 @@ export default function useUser() {
       setLoading(false);
       return;
     }
-
-    fetch("http://127.0.0.1:8000/auth/me", {
+    console.log("URL:", `${API_BASE_URL}/auth/me`);
+    fetch(`${API_BASE_URL}/auth/me`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
