@@ -6,7 +6,7 @@ supabase==2.4.1
 python-multipart==0.0.9
 aiofiles==23.2.1
 google-generativeai
-ffmpeg
+ffmpeg-python
 python-jose
 sqlalchemy
 psycopg2

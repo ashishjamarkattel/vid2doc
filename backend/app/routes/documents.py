@@ -51,12 +51,12 @@ async def upload_document(
     video_id = str(uuid.uuid4())
     video_path = TEMP_DIR / f"{video_id}.mp4"
     with open(video_path, "wb") as f:
-        f.write(await file.read())
+        f.write(file_content)
     print(f"Saved video to {video_path}")
     ## process the video to generate walkthrough
     try:
-        # result = video_to_walkthrough(video_path)
-        result = dummy_walkthrough
+        result = video_to_walkthrough(video_path)
+        # result = dummy_walkthrough
         walkthrough_steps = [WalkthroughStep(**step) for step in result["steps"]]
         document = store.create_document(
             owner_id=current_user["id"],
