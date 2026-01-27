@@ -55,7 +55,7 @@ def downscale_video(input_path: Path,out_path: Path, width: int = 640) -> Path:
     if width % 2 != 0:
         width += 1  # make it even (H.264 requirement)
 
-    output_path = input_path.with_name(f"{input_path.stem}_lowres.mp4")
+    output_path = Path(out_path)
 
     try:
         stream = (
@@ -83,8 +83,8 @@ def downscale_video(input_path: Path,out_path: Path, width: int = 640) -> Path:
 
         return output_path
 
-    except ffmpeg.Error as e:
-        error = e.stderr.decode('utf8', errors='replace') if e.stderr else "Unknown FFmpeg error"
+    except Exception as e:
+        error = e
         raise RuntimeError(f"FFmpeg failed → {error}") from e
     
 
